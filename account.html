@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Account | Aura Botanicals</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Jost', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: #1f2421;
+      background: #ffffff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .acc-header {
+      width: min(1140px, 92%);
+      margin: 0 auto;
+      padding: 1.5rem 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .dabur-leaf-svg, .aura-logo-svg { width: 146px; height: auto; display: block; }
+    .avatar-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1.5px solid #9aa19c;
+      background: #ffffff;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      color: #5a635d;
+    }
+    .acc-layout {
+      width: min(1140px, 92%);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 2.5rem;
+      flex: 1;
+      padding-bottom: 4rem;
+    }
+    .acc-sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .acc-tab-btn {
+      background: none;
+      border: none;
+      text-align: left;
+      font-family: inherit;
+      font-size: 1.05rem;
+      color: #7c847f;
+      cursor: pointer;
+      padding: 0.2rem 0;
+    }
+    .acc-tab-btn.active {
+      color: #1f2421;
+      font-weight: 600;
+    }
+    .welcome-card {
+      background: #ffffff;
+      border: 1px solid #eceeec;
+      border-radius: 14px;
+      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.06);
+      padding: 1.65rem 2rem 0;
+      overflow: hidden;
+      max-width: 620px;
+    }
+    .welcome-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 1.8rem;
+    }
+    .welcome-top h2 {
+      margin: 0 0 0.2rem;
+      font-size: 1.15rem;
+      font-weight: 600;
+    }
+    .welcome-top p {
+      margin: 0;
+      color: #6b726d;
+      font-size: 0.96rem;
+    }
+    .shop-now-blue {
+      background: #c99846;
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: 8px;
+      padding: 0.55rem 1.05rem;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+    .welcome-products {
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-end;
+      gap: 1rem;
+      padding-top: 0.5rem;
+    }
+    .welcome-products img {
+      width: 96px;
+      height: 88px;
+      object-fit: contain;
+      transform: rotate(-10deg);
+      border-radius: 8px;
+    }
+    .welcome-products img:nth-child(even) {
+      transform: rotate(8deg);
+    }
+    .profile-stack {
+      max-width: 640px;
+      display: grid;
+      gap: 1.35rem;
+    }
+    .profile-block-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.65rem;
+    }
+    .profile-block-head h3 {
+      margin: 0;
+      font-size: 0.96rem;
+      font-weight: 600;
+    }
+    .link-pill-btn {
+      background: #ffffff;
+      border: 1px solid #e1e3e1;
+      border-radius: 6px;
+      padding: 0.3rem 0.75rem;
+      font-size: 0.8rem;
+      color: #c99846;
+      cursor: pointer;
+    }
+    .profile-card {
+      background: #ffffff;
+      border: 1px solid #eceeec;
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.03);
+      font-size: 0.9rem;
+    }
+    .muted { color: #7c847f; }
+    .toggle-switch {
+      width: 40px;
+      height: 22px;
+      border-radius: 999px;
+      background: #c99846;
+      position: relative;
+      border: none;
+      cursor: pointer;
+    }
+    .toggle-switch::after {
+      content: '✓';
+      position: absolute;
+      right: 3px;
+      top: 2px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #ffffff;
+      color: #c99846;
+      font-size: 0.68rem;
+      display: grid;
+      place-items: center;
+    }
+    .toggle-switch.off { background: #c5cac6; }
+    .toggle-switch.off::after { content: ''; right: auto; left: 3px; }
+    .signout-row {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      margin-top: 0.5rem;
+    }
+    .signout-btn {
+      background: #ffffff;
+      border: 1px solid #e1e3e1;
+      border-radius: 8px;
+      padding: 0.55rem 1.1rem;
+      color: #c99846;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .signout-all {
+      background: none;
+      border: none;
+      color: #c99846;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    .acc-footer {
+      width: min(1140px, 92%);
+      margin: 0 auto;
+      padding: 1.5rem 0;
+      font-size: 0.8rem;
+    }
+    .acc-footer a { color: #c99846; }
+    @media (max-width: 760px) {
+      .acc-layout { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="acc-header">
+    <a href="index.html" aria-label="Back to Dabur UK">
+      <svg viewBox="0 0 210 74" class="aura-logo-svg" aria-hidden="true"><g fill="none" stroke="#c99846" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M34,42 C34,30 34,24 34,18"/><path d="M34,22 C26,18 24,10 30,8 C32,12 34,12 34,8 C34,12 36,12 38,8 C44,10 42,18 34,22 Z"/><path d="M34,34 C24,34 18,28 18,22 C24,22 31,26 34,34 Z"/><path d="M34,34 C44,34 50,28 50,22 C44,22 37,26 34,34 Z"/></g><text x="64" y="38" fill="#251d15" font-family="'Playfair Display', serif" font-weight="600" font-size="27" letter-spacing="3">AURA</text><text x="66" y="54" fill="#6e6255" font-family="'Jost', sans-serif" font-weight="500" font-size="10.5" letter-spacing="4.2">BOTANICALS</text></svg>
+    </a>
+    <button type="button" class="avatar-btn" id="avatarBtn" aria-label="Profile"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c1.5-3.5 4.2-5 7.5-5s6 1.5 7.5 5"/></svg></button>
+  </header>
+
+  <main class="acc-layout">
+    <aside class="acc-sidebar">
+      <button type="button" class="acc-tab-btn active" data-tab="orders">Orders</button>
+      <button type="button" class="acc-tab-btn" data-tab="profile">Profile</button>
+    </aside>
+
+    <section id="tab-orders">
+      <div class="welcome-card">
+        <div class="welcome-top">
+          <div>
+            <h2>Welcome</h2>
+            <p>Ready to shop?</p>
+          </div>
+          <a href="collection.html?type=shop-all" class="shop-now-blue">Shop now</a>
+        </div>
+        <div class="welcome-products">
+          <img src="assets/prod-amla-oil.jpg" alt="Dabur Amla Hair Oil" />
+          <img src="assets/cat-oralcare.jpg" alt="Dabur Oral Care" />
+          <img src="assets/prod-amla-gold.jpg" alt="Dabur Amla Gold" />
+          <img src="assets/prod-amla-jasmine.jpg" alt="Dabur Amla Jasmine" />
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-profile" hidden>
+      <div class="profile-stack">
+        <div>
+          <div class="profile-block-head">
+            <h3>Contact</h3>
+            <button type="button" class="link-pill-btn" id="editEmailBtn">Edit</button>
+          </div>
+          <div class="profile-card">
+            <span class="muted">Email</span>
+            <strong id="profileEmail">denil.baby001@gmail.com</strong>
+          </div>
+        </div>
+
+        <div>
+          <div class="profile-block-head">
+            <h3>Addresses</h3>
+            <button type="button" class="link-pill-btn" id="addAddrBtn">Add</button>
+          </div>
+          <div class="profile-card" id="addressCard">
+            <span class="muted"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> &nbsp; No addresses added</span>
+          </div>
+        </div>
+
+        <div>
+          <div class="profile-block-head">
+            <h3>Marketing preferences</h3>
+          </div>
+          <div class="profile-card">
+            <span><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg> &nbsp; Email</span>
+            <button type="button" class="toggle-switch" id="mktToggle" aria-label="Toggle email marketing"></button>
+          </div>
+        </div>
+
+        <div class="signout-row">
+          <button type="button" class="signout-btn" id="signOutBtn">Sign out</button>
+          <button type="button" class="signout-all" id="signOutAllBtn">Sign out of all devices</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="acc-footer">
+    <a href="index.html#footer">Terms and policies</a>
+  </footer>
+
+  <script>
+    const user = JSON.parse(localStorage.getItem('dabur_user') || 'null');
+    if (!user) {
+      window.location.href = 'login.html';
+    } else {
+      document.getElementById('profileEmail').textContent = user.email;
+      const mktBtn = document.getElementById('mktToggle');
+      if (user.marketing === false) mktBtn.classList.add('off');
+      if (user.addresses && user.addresses.length) {
+        document.getElementById('addressCard').innerHTML = `<span><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> &nbsp; ${user.addresses[0]}</span>`;
+      }
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll('.acc-tab-btn').forEach((b) => b.classList.toggle('active', b.dataset.tab === tab));
+      document.getElementById('tab-orders').hidden = tab !== 'orders';
+      document.getElementById('tab-profile').hidden = tab !== 'profile';
+    }
+
+    document.querySelectorAll('.acc-tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+    document.getElementById('avatarBtn').addEventListener('click', () => switchTab('profile'));
+
+    document.getElementById('mktToggle').addEventListener('click', (e) => {
+      e.currentTarget.classList.toggle('off');
+      const u = JSON.parse(localStorage.getItem('dabur_user'));
+      u.marketing = !e.currentTarget.classList.contains('off');
+      localStorage.setItem('dabur_user', JSON.stringify(u));
+    });
+
+    document.getElementById('editEmailBtn').addEventListener('click', () => {
+      const next = prompt('Update email address:', document.getElementById('profileEmail').textContent);
+      if (next && next.includes('@')) {
+        const u = JSON.parse(localStorage.getItem('dabur_user'));
+        u.email = next.trim();
+        localStorage.setItem('dabur_user', JSON.stringify(u));
+        document.getElementById('profileEmail').textContent = u.email;
+      }
+    });
+
+    document.getElementById('addAddrBtn').addEventListener('click', () => {
+      const addr = prompt('Enter delivery address (e.g. 2 Lakeside Dr, London NW10 7FQ):');
+      if (addr && addr.trim()) {
+        const u = JSON.parse(localStorage.getItem('dabur_user'));
+        u.addresses = [addr.trim()];
+        localStorage.setItem('dabur_user', JSON.stringify(u));
+        document.getElementById('addressCard').innerHTML = `<span><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> &nbsp; ${addr.trim()}</span>`;
+      }
+    });
+
+    const signOut = () => {
+      localStorage.removeItem('dabur_user');
+      window.location.href = 'login.html';
+    };
+    document.getElementById('signOutBtn').addEventListener('click', signOut);
+    document.getElementById('signOutAllBtn').addEventListener('click', signOut);
+  </script>
+</body>
+</html>

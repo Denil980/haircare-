@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 280">
+  <defs>
+    <linearGradient id="hbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#35200e"/>
+      <stop offset="100%" stop-color="#6e4516"/>
+    </linearGradient>
+  </defs>
+  <rect width="320" height="280" fill="url(#hbg)"/>
+  <!-- Honeycomb chunk -->
+  <polygon points="65,95 165,60 225,135 200,225 90,225 50,165" fill="#ebb02d"/>
+  <polygon points="85,115 155,90 195,145 178,200 102,200 74,155" fill="#d98d12" opacity="0.7"/>
+  <!-- Honey dipper -->
+  <line x1="215" y1="220" x2="295" y2="255" stroke="#c88a4b" stroke-width="10" stroke-linecap="round"/>
+  <ellipse cx="210" cy="212" rx="22" ry="16" transform="rotate(24 210 212)" fill="#b87638"/>
+</svg>

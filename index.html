@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aura Botanicals | Natural &amp; Ayurvedic Haircare, Skincare &amp; Wellness</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Opening Intro Splash -->
+  <div class="intro-splash" id="introSplash">
+    <video id="introVideo" autoplay muted playsinline>
+      <source src="assets/intro-splash.mp4" type="video/mp4" />
+    </video>
+    <button type="button" class="intro-skip-btn" id="introSkipBtn">Skip Intro →</button>
+  </div>
+  <script>
+    (function () {
+      const splash = document.getElementById('introSplash');
+      const vid = document.getElementById('introVideo');
+      if (sessionStorage.getItem('aura_intro_seen')) {
+        splash.remove();
+        return;
+      }
+      const closeSplash = () => {
+        sessionStorage.setItem('aura_intro_seen', '1');
+        splash.classList.add('fade-out');
+        setTimeout(() => splash.remove(), 650);
+      };
+      document.getElementById('introSkipBtn').addEventListener('click', closeSplash);
+      vid.addEventListener('ended', closeSplash);
+      setTimeout(closeSplash, 9500);
+    })();
+  </script>
+
+  <!-- Top Announcement Bar -->
+  <div class="announcement-bar" role="region" aria-label="Promotions">
+    <div class="announcement-track">
+      <span>FREE SHIPPING ON ORDERS OVER £20</span>
+      <span>FREE SHIPPING ON ORDERS OVER £20</span>
+      <span>FREE SHIPPING ON ORDERS OVER £20</span>
+      <span>FREE SHIPPING ON ORDERS OVER £20</span>
+      <span>FREE SHIPPING ON ORDERS OVER £20</span>
+      <span>FREE SHIPPING ON ORDERS OVER £20</span>
+    </div>
+  </div>
+
+  <!-- Main Header -->
+  <header class="site-header" id="top">
+    <div class="header-top container">
+      <a href="#top" class="brand-logo" aria-label="Aura Botanicals Home">
+        <svg viewBox="0 0 210 74" class="aura-logo-svg" aria-hidden="true">
+          <g fill="none" stroke="#c99846" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M34,42 C34,30 34,24 34,18" />
+            <path d="M34,22 C26,18 24,10 30,8 C32,12 34,12 34,8 C34,12 36,12 38,8 C44,10 42,18 34,22 Z" />
+            <path d="M34,34 C24,34 18,28 18,22 C24,22 31,26 34,34 Z" />
+            <path d="M34,34 C44,34 50,28 50,22 C44,22 37,26 34,34 Z" />
+          </g>
+          <text x="64" y="38" fill="#251d15" font-family="'Playfair Display', serif" font-weight="600" font-size="27" letter-spacing="3">AURA</text>
+          <text x="66" y="54" fill="#6e6255" font-family="'Jost', sans-serif" font-weight="500" font-size="10.5" letter-spacing="4.2">BOTANICALS</text>
+        </svg>
+      </a>
+
+      <div class="search-wrapper">
+        <div class="search-box">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="7" />
+            <path d="M20 20l-3.5-3.5" stroke-linecap="round" />
+          </svg>
+          <input type="search" id="searchInput" placeholder="Search" aria-label="Search products" autocomplete="off" />
+        </div>
+        <div class="search-results" id="searchResults" hidden></div>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" class="pill-btn btn-outline-light" id="wishlistOpenBtn" aria-label="Open Wishlist">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#c83737" stroke-width="1.8" class="btn-icon">
+            <path d="M12 21s-7.5-4.8-9.5-9.2C1 8.4 3.2 5 6.8 5c2 0 3.7 1.1 5.2 2.9C13.5 6.1 15.2 5 17.2 5 20.8 5 23 8.4 21.5 11.8 19.5 16.2 12 21 12 21z" />
+          </svg>
+          <span>Wishlist</span>
+          <span class="badge-count" id="wishlistCount" hidden>0</span>
+        </button>
+
+        <button type="button" class="pill-btn btn-gold" id="cartOpenBtn" aria-label="Open Shopping Cart">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="btn-icon">
+            <circle cx="9" cy="20" r="1.4" />
+            <circle cx="18" cy="20" r="1.4" />
+            <path d="M2 3h3l2.2 11.5a2 2 0 0 0 2 1.5h8.8a2 2 0 0 0 1.9-1.5L21.5 7H6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>Cart (<span id="cartCount">0</span>)</span>
+        </button>
+
+        <button type="button" class="pill-btn btn-forest" id="loginOpenBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="btn-icon">
+            <circle cx="12" cy="8" r="4" />
+            <path d="M4.5 20c1.5-3.5 4.2-5 7.5-5s6 1.5 7.5 5" stroke-linecap="round" />
+          </svg>
+          <span id="loginBtnLabel">Login</span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="main-nav container" aria-label="Main navigation">
+      <ul class="nav-list">
+        <li class="has-dropdown"><a href="our-story.html">About Us <span class="chevron">⌄</span></a><ul class="dropdown-menu"><li><a href="our-story.html">Our Story</a></li><li><a href="what-is-ayurveda.html">What is Ayurveda?</a></li><li><a href="customer-stories.html">Customer Stories</a></li></ul></li><li class="has-dropdown">
+          <a href="collection.html?type=hair-oil">Haircare <span class="chevron">⌄</span></a>
+          <ul class="dropdown-menu haircare-dropdown">
+            <li><a href="collection.html?type=hair-oil">Hair Oil</a></li>
+            <li><a href="collection.html?type=shampoo">Shampoo</a></li>
+            <li><a href="collection.html?type=conditioner">Conditioner</a></li>
+            <li><a href="collection.html?type=hair-mask">Hair Mask</a></li>
+            <li><a href="collection.html?type=hair-cream">Hair Cream</a></li>
+            <li><a href="collection.html?type=hair-color">Hair Color</a></li>
+          </ul>
+        </li>
+        <li><a href="collection.html?type=oral-care">Oralcare</a></li>
+        <li><a href="collection.html?type=skin-care">Skincare</a></li>
+        <li><a href="collection.html?type=wellness">Wellness</a></li>
+        <li><a href="collection.html?type=foods">Foods</a></li>
+        <li><a href="ingredients.html">Our Ingredients</a></li>
+        <li><a href="blogs.html">Blogs</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="collection.html?type=shop-all">Shop All</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <img src="assets/hero-hair.jpg" alt="Woman with healthy sunlit natural hair" class="hero-bg" />
+      <div class="hero-overlay"></div>
+      <div class="container hero-content">
+        <h1>Flaunt your hair<br />naturally!</h1>
+        <p>Unlock the power of nature to<br />nourish dry hair.</p>
+        <a href="#popular" class="pill-btn btn-gold hero-cta">Shop Now</a>
+      </div>
+    </section>
+
+    <!-- Explore Our Range -->
+    <section class="range-section container" id="categories">
+      <div class="section-header">
+        <h2>Explore our range of products</h2>
+        <a href="#popular" class="gold-link" data-filter-link="All">Shop All Products</a>
+      </div>
+
+      <div class="category-carousel" id="categoryGrid">
+        <article class="category-card" data-category="Haircare">
+          <div class="category-img-wrap">
+            <img src="assets/cat-haircare.jpg" alt="Haircare Amla Oil" loading="lazy" />
+          </div>
+          <div class="category-footer">
+            <h3>Haircare</h3>
+            <span class="circle-arrow" aria-hidden="true">→</span>
+          </div>
+        </article>
+
+        <article class="category-card" data-category="Oralcare">
+          <div class="category-img-wrap">
+            <img src="assets/cat-oralcare.jpg" alt="Oralcare Herbal Toothpaste" loading="lazy" />
+          </div>
+          <div class="category-footer">
+            <h3>Oralcare</h3>
+            <span class="circle-arrow" aria-hidden="true">→</span>
+          </div>
+        </article>
+
+        <article class="category-card" data-category="Wellness">
+          <div class="category-img-wrap">
+            <img src="assets/cat-wellness.jpg" alt="Wellness Ayurvedic Supplements" loading="lazy" />
+          </div>
+          <div class="category-footer">
+            <h3>Wellness</h3>
+            <span class="circle-arrow" aria-hidden="true">→</span>
+          </div>
+        </article>
+
+        <article class="category-card" data-category="Food">
+          <div class="category-img-wrap">
+            <img src="assets/cat-foods.jpg" alt="Foods Sesame Oil" loading="lazy" />
+          </div>
+          <div class="category-footer">
+            <h3>Foods</h3>
+            <span class="circle-arrow" aria-hidden="true">→</span>
+          </div>
+        </article>
+
+        <article class="category-card" data-category="Skincare">
+          <div class="category-img-wrap">
+            <img src="assets/cat-skincare.jpg" alt="Skincare Natural Soap" loading="lazy" />
+          </div>
+          <div class="category-footer">
+            <h3>Skincare</h3>
+            <span class="circle-arrow" aria-hidden="true">→</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Heritage Interactive Timeline Arc -->
+    <section class="heritage-section" id="heritage">
+      <div class="container heritage-inner">
+        <h2 class="heritage-title">Our Ayurvedic Legacy</h2>
+        <div class="arc-stage" id="arcStage">
+          <svg class="arc-svg" viewBox="0 0 700 370" aria-label="Interactive heritage timeline from 1884 to 2022">
+            <!-- Semi-circle dashed path: center (350, 340), radius 280 -->
+            <path id="arcTrack" d="M 70 340 A 280 280 0 0 1 630 340" fill="none" stroke="#9ab4a0" stroke-width="1.5" stroke-dasharray="5 6" />
+            <g id="arcDots"></g>
+          </svg>
+
+          <!-- Draggable / Active Handle -->
+          <div class="drag-handle-wrap" id="dragHandleWrap" role="slider" tabindex="0" aria-label="Timeline year selector" aria-valuemin="1884" aria-valuemax="2022" aria-valuenow="1884">
+            <span class="drag-label">DRAG</span>
+            <div class="drag-knob">
+              <svg viewBox="0 0 40 40" class="tree-mini-svg" aria-hidden="true">
+                <path d="M20,30 L20,17 M20,23 L14,18 M20,21 L26,17" stroke="#d97228" stroke-width="2.2" fill="none" stroke-linecap="round" />
+                <circle cx="14" cy="13" r="3" fill="#2f8b3c" />
+                <circle cx="20" cy="9" r="3.4" fill="#2f8b3c" />
+                <circle cx="26" cy="13" r="3" fill="#2f8b3c" />
+                <circle cx="11" cy="17" r="2.2" fill="#4aa654" />
+                <circle cx="29" cy="17" r="2.2" fill="#4aa654" />
+              </svg>
+            </div>
+          </div>
+
+          <span class="arc-bound arc-bound-left">1884</span>
+          <span class="arc-bound arc-bound-right">2022</span>
+
+          <!-- Center Tree Crest & Year -->
+          <div class="heritage-center">
+            <svg viewBox="0 0 120 96" class="heritage-tree-svg" aria-hidden="true">
+              <g fill="#38943d">
+                <ellipse cx="60" cy="14" rx="5" ry="3" />
+                <ellipse cx="47" cy="18" rx="5" ry="3" transform="rotate(-20 47 18)" />
+                <ellipse cx="73" cy="18" rx="5" ry="3" transform="rotate(20 73 18)" />
+                <ellipse cx="35" cy="26" rx="5" ry="3" transform="rotate(-35 35 26)" />
+                <ellipse cx="85" cy="26" rx="5" ry="3" transform="rotate(35 85 26)" />
+                <ellipse cx="28" cy="38" rx="5" ry="3" transform="rotate(-40 28 38)" />
+                <ellipse cx="92" cy="38" rx="5" ry="3" transform="rotate(40 92 38)" />
+                <ellipse cx="42" cy="31" rx="4.5" ry="2.6" />
+                <ellipse cx="78" cy="31" rx="4.5" ry="2.6" />
+                <ellipse cx="54" cy="25" rx="4.5" ry="2.6" />
+                <ellipse cx="66" cy="25" rx="4.5" ry="2.6" />
+                <ellipse cx="22" cy="50" rx="4.5" ry="2.6" />
+                <ellipse cx="98" cy="50" rx="4.5" ry="2.6" />
+              </g>
+              <path d="M55,74 C56,60 54,52 40,40 C48,44 55,50 59,56 C58,44 58,34 60,26 C62,34 62,44 61,56 C65,50 72,44 80,40 C66,52 64,60 65,74 Z" fill="#e06f24" />
+              <text x="60" y="91" text-anchor="middle" fill="#175b26" font-family="'Playfair Display', serif" font-style="italic" font-weight="700" font-size="23">Aura</text>
+            </svg>
+            <div class="heritage-year" id="heritageYear">1884</div>
+          </div>
+        </div>
+
+        <p class="heritage-copy" id="heritageCopy">
+          We strongly believe in the ‘science of ayurveda’ enabling us to have the world’s largest herbal and natural product portfolio.
+        </p>
+        <button type="button" class="pill-btn btn-gold" id="heritageLearnMoreBtn">Learn More</button>
+      </div>
+    </section>
+
+    <!-- Our Most Popular Innovations -->
+    <section class="popular-section container" id="popular">
+      <div class="section-header">
+        <h2>Our most popular innovations</h2>
+        <a href="#popular" class="gold-link" data-filter-link="All">Shop All</a>
+      </div>
+
+      <div class="filter-pills" id="filterPills" role="tablist" aria-label="Filter products by category">
+        <button type="button" class="filter-pill active" data-filter="All">All</button>
+        <button type="button" class="filter-pill" data-filter="Haircare">Haircare</button>
+        <button type="button" class="filter-pill" data-filter="Oralcare">Oralcare</button>
+        <button type="button" class="filter-pill" data-filter="Wellness">Wellness</button>
+        <button type="button" class="filter-pill" data-filter="Food">Food</button>
+        <button type="button" class="filter-pill" data-filter="Skincare">Skincare</button>
+      </div>
+
+      <div class="products-grid" id="productsGrid"></div>
+    </section>
+
+    <!-- Ayurveda - Our Inspiration in Action -->
+    <section class="ayurveda-section container" id="ayurveda">
+      <div class="ayurveda-text">
+        <h2>Ayurveda – our<br />inspiration in action</h2>
+        <p>‘Ayurveda’ or the ‘science of life’ focuses on the science of healing and longevity becoming the essence of all our products.</p>
+        <button type="button" class="pill-btn btn-gold-outline" id="ingredientsModalBtn">Learn More About Ingredients</button>
+      </div>
+
+      <div class="ayurveda-collage">
+        <div class="collage-col collage-col-left">
+          <img src="assets/ing-lemons.jpg" alt="Fresh citrus lemons" class="ing-card ing-lemons" loading="lazy" />
+          <div class="collage-bottom-pair">
+            <img src="assets/ing-honey.jpg" alt="Raw golden honeycomb" class="ing-card ing-honey" loading="lazy" />
+            <img src="assets/ing-aloe.jpg" alt="Fresh aloe vera leaves" class="ing-card ing-aloe" loading="lazy" />
+          </div>
+        </div>
+        <div class="collage-col collage-col-right">
+          <img src="assets/ing-nuts.jpg" alt="Natural macadamia and walnuts" class="ing-card ing-nuts" loading="lazy" />
+          <img src="assets/ing-castor.jpg" alt="Red castor botanicals" class="ing-card ing-castor" loading="lazy" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Recognise the Problems and Resolve Them -->
+    <section class="quiz-section container" id="quiz-section">
+      <div class="quiz-image-wrap">
+        <img src="assets/quiz-mirror.jpg" alt="Woman inspecting skin and hair in round mirror" loading="lazy" />
+      </div>
+      <div class="quiz-text">
+        <h2>Recognise the problems<br />and resolve them</h2>
+        <p>Check out a range of products perfectly suited to help you with your problems.</p>
+        <button type="button" class="pill-btn btn-gold-outline" id="openQuizBtn">Take Quiz</button>
+      </div>
+    </section>
+
+    <!-- Stories That Inspire Us -->
+    <section class="stories-section" id="stories">
+      <div class="container">
+        <h2>Stories that inspire us</h2>
+        <div class="stories-carousel-wrap">
+          <button type="button" class="carousel-arrow prev" id="storiesPrev" aria-label="Previous testimonials">←</button>
+          <div class="stories-grid" id="storiesGrid"></div>
+          <button type="button" class="carousel-arrow next" id="storiesNext" aria-label="Next testimonials">→</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- As Featured In -->
+    <section class="featured-section container">
+      <h2>As Featured in</h2>
+      <div class="press-logos">
+        <span class="press-elle">E L L E</span>
+        <span class="press-mc">marie claire</span>
+        <span class="press-byrdie">B Y R D I E</span>
+        <span class="press-vogue">VOGUE</span>
+      </div>
+    </section>
+  </main>
+
+  <!-- Newsletter + Footer -->
+  <div class="footer-wrapper" id="footer">
+    <div class="container newsletter-overlap">
+      <form class="newsletter-banner" id="newsletterForm">
+        <span class="newsletter-label">SIGN UP FOR OUR NEWSLETTER</span>
+        <input type="text" id="newsletterName" placeholder="First Name" required aria-label="First Name" />
+        <input type="email" id="newsletterEmail" placeholder="youremail@email.com" required aria-label="Email Address" />
+        <button type="submit" class="newsletter-submit">Submit &gt;</button>
+      </form>
+      <p class="newsletter-feedback" id="newsletterFeedback" hidden></p>
+    </div>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logos"><svg viewBox="0 0 210 74" class="aura-logo-svg" aria-label="Aura Botanicals Logo"><g fill="none" stroke="#c99846" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M34,42 C34,30 34,24 34,18"/><path d="M34,22 C26,18 24,10 30,8 C32,12 34,12 34,8 C34,12 36,12 38,8 C44,10 42,18 34,22 Z"/><path d="M34,34 C24,34 18,28 18,22 C24,22 31,26 34,34 Z"/><path d="M34,34 C44,34 50,28 50,22 C44,22 37,26 34,34 Z"/></g><text x="64" y="38" fill="#f7f1e6" font-family="'Playfair Display', serif" font-weight="600" font-size="27" letter-spacing="3">AURA</text><text x="66" y="54" fill="#c99846" font-family="'Jost', sans-serif" font-weight="500" font-size="10.5" letter-spacing="4.2">BOTANICALS</text></svg></div>
+          <p class="footer-bio">
+            Dabur is one of the best Ayurvedic &amp; Natural Health Care Company in India. Dabur India is also one of world leader in Ayurveda with a portfolio of over 250 products.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>About</h4>
+          <ul>
+            <li><a href="our-story.html">Our Story</a></li>
+            <li><a href="what-is-ayurveda.html">What is Ayurveda?</a></li>
+            <li><a href="ingredients.html">Ingredients</a></li>
+            <li><a href="#heritage">CSR Activities</a></li>
+            <li><a href="blogs.html">Blogs</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Categories</h4>
+          <ul>
+            <li><a href="collection.html?type=hair-oil">Hair Care</a></li>
+            <li><a href="collection.html?type=oral-care">Oral Care</a></li>
+            <li><a href="collection.html?type=skin-care">Skin Care</a></li>
+            <li><a href="collection.html?type=wellness">Wellness</a></li>
+            <li><a href="collection.html?type=foods">Foods</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Policy</h4>
+          <ul>
+            <li><a href="#footer" class="policy-link">Privacy policy</a></li>
+            <li><a href="#footer" class="policy-link">Shipping &amp; Returns Policy</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="container footer-meta-row">
+        <div class="footer-contact">
+          <div class="social-icons">
+            <a href="#footer" aria-label="Twitter">𝕏</a>
+            <a href="#footer" aria-label="Facebook">f</a>
+            <a href="#footer" aria-label="Instagram">◎</a>
+          </div>
+          <a href="tel:1800100100100" class="phone-link"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg> 1800 100 100 100</a>
+        </div>
+
+        <div class="payment-badges" aria-label="Accepted payment methods">
+          <span class="pay-badge pay-amex">AMEX</span>
+          <span class="pay-badge">Apple Pay</span>
+          <span class="pay-badge">Diners</span>
+          <span class="pay-badge">Discover</span>
+          <span class="pay-badge">G Pay</span>
+          <span class="pay-badge pay-mc">MC</span>
+          <span class="pay-badge pay-paypal">PayPal</span>
+          <span class="pay-badge pay-shop">shop</span>
+          <span class="pay-badge pay-visa">VISA</span>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="container footer-bottom-inner">
+          <span>Copyright 2026 © Aura Botanicals UK</span>
+          <span class="made-by-badge"><svg class="ui-icon" style="color:#c99846;" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.8-9.5-9.2C1 8.4 3.2 5 6.8 5c2 0 3.7 1.1 5.2 2.9C13.5 6.1 15.2 5 17.2 5 20.8 5 23 8.4 21.5 11.8 19.5 16.2 12 21 12 21z"/></svg> made by <strong>ting</strong></span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Floating Chat Widget -->
+  <button type="button" class="chat-fab" id="chatFab" aria-label="Open Chat Support">
+    <span><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span> Chat
+  </button>
+
+  <div class="chat-popover" id="chatPopover" hidden>
+    <div class="chat-header">
+      <strong>Dabur Ayurveda Advisor</strong>
+      <button type="button" id="chatCloseBtn" aria-label="Close Chat">✕</button>
+    </div>
+    <div class="chat-messages" id="chatMessages">
+      <div class="chat-msg bot">Hello! Ask me about dry hair oils, Amla benefits, or free shipping over £20.</div>
+    </div>
+    <form class="chat-form" id="chatForm">
+      <input type="text" id="chatInput" placeholder="Type a message..." required />
+      <button type="submit">Send</button>
+    </form>
+  </div>
+
+  <!-- Slide-Over Cart Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping Cart" hidden>
+    <div class="drawer-header">
+      <h3>Your Cart</h3>
+      <button type="button" class="icon-close" id="cartCloseBtn" aria-label="Close Cart">✕</button>
+    </div>
+    <div class="shipping-progress" id="shippingProgress"></div>
+    <div class="drawer-body" id="cartItemsContainer"></div>
+    <div class="drawer-footer">
+      <div class="subtotal-row">
+        <span>Subtotal</span>
+        <strong id="cartSubtotal">£. 0.00</strong>
+      </div>
+      <button type="button" class="pill-btn btn-gold full-width" id="checkoutBtn">Proceed to Checkout</button>
+    </div>
+  </aside>
+
+  <!-- Wishlist Modal -->
+  <div class="modal-backdrop" id="modalBackdrop" hidden></div>
+  <div class="modal-dialog" id="wishlistModal" hidden role="dialog" aria-modal="true" aria-label="Wishlist">
+    <div class="modal-header">
+      <h3>Your Wishlist</h3>
+      <button type="button" class="icon-close" data-close-modal>✕</button>
+    </div>
+    <div class="modal-body" id="wishlistBody"></div>
+  </div>
+
+  <!-- Hair & Wellness Quiz Modal -->
+  <div class="modal-dialog" id="quizModal" hidden role="dialog" aria-modal="true" aria-label="Ayurvedic Hair & Wellness Quiz">
+    <div class="modal-header">
+      <h3>Find Your Perfect Ayurvedic Ritual</h3>
+      <button type="button" class="icon-close" data-close-modal>✕</button>
+    </div>
+    <div class="modal-body" id="quizBody"></div>
+  </div>
+
+  <!-- Ingredients Modal -->
+  <div class="modal-dialog" id="ingredientsModal" hidden role="dialog" aria-modal="true" aria-label="Ayurvedic Ingredients">
+    <div class="modal-header">
+      <h3>Ayurvedic Ingredients</h3>
+      <button type="button" class="icon-close" data-close-modal>✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="ingredient-list">
+        <div class="ingredient-item"><strong>Indian Gooseberry (Amla):</strong> Rich in Vitamin C and antioxidants to strengthen hair follicles from root to tip.</div>
+        <div class="ingredient-item"><strong>Jasmine &amp; Sweet Almond:</strong> Deeply conditions dry strands and imparts a delicate floral aroma.</div>
+        <div class="ingredient-item"><strong>Cold-Pressed Olive &amp; Sandalwood:</strong> Calms, hydrates, and restores natural skin radiance.</div>
+        <div class="ingredient-item"><strong>Aloe Vera &amp; Raw Honey:</strong> Locks in moisture and supports scalp &amp; skin barrier health.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Login Modal -->
+  <div class="modal-dialog" id="loginModal" hidden role="dialog" aria-modal="true" aria-label="Customer Login">
+    <div class="modal-header">
+      <h3>Sign In to Dabur UK</h3>
+      <button type="button" class="icon-close" data-close-modal>✕</button>
+    </div>
+    <form class="modal-body login-form" id="loginForm">
+      <label>Email<input type="email" id="loginEmail" placeholder="you@example.com" required /></label>
+      <label>Password<input type="password" placeholder="••••••••" required /></label>
+      <button type="submit" class="pill-btn btn-forest full-width">Sign In</button>
+    </form>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

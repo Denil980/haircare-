@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Dabur Journal | Blogs | Aura Botanicals</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="announcement-bar" role="region" aria-label="Promotions">
+    <div class="announcement-track">
+      <span>FREE SHIPPING ON ORDERS OVER £20</span><span>FREE SHIPPING ON ORDERS OVER £20</span><span>FREE SHIPPING ON ORDERS OVER £20</span><span>FREE SHIPPING ON ORDERS OVER £20</span>
+    </div>
+  </div>
+
+  <header class="site-header" id="top">
+    <div class="header-top container">
+      <a href="index.html" class="brand-logo" aria-label="Dabur Home">
+        <svg viewBox="0 0 210 74" class="aura-logo-svg" aria-hidden="true"><g fill="none" stroke="#c99846" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M34,42 C34,30 34,24 34,18"/><path d="M34,22 C26,18 24,10 30,8 C32,12 34,12 34,8 C34,12 36,12 38,8 C44,10 42,18 34,22 Z"/><path d="M34,34 C24,34 18,28 18,22 C24,22 31,26 34,34 Z"/><path d="M34,34 C44,34 50,28 50,22 C44,22 37,26 34,34 Z"/></g><text x="64" y="38" fill="#251d15" font-family="'Playfair Display', serif" font-weight="600" font-size="27" letter-spacing="3">AURA</text><text x="66" y="54" fill="#6e6255" font-family="'Jost', sans-serif" font-weight="500" font-size="10.5" letter-spacing="4.2">BOTANICALS</text></svg>
+      </a>
+      <div class="search-wrapper"><div class="search-box"><svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" stroke-linecap="round" /></svg><input type="search" placeholder="Search" /></div></div>
+      <div class="header-actions">
+        <button type="button" class="pill-btn btn-outline-light" id="wishlistOpenBtn"><span>♡ Wishlist</span><span class="badge-count" id="wishlistCount" hidden>0</span></button>
+        <button type="button" class="pill-btn btn-gold" id="cartOpenBtn"><span>Cart (<span id="cartCount">0</span>)</span></button>
+        <button type="button" class="pill-btn btn-forest" id="loginOpenBtn"><span id="loginBtnLabel">Login</span></button>
+      </div>
+    </div>
+    <nav class="main-nav container" aria-label="Main navigation">
+      <ul class="nav-list">
+        <li class="has-dropdown"><a href="our-story.html">About Us <span class="chevron">⌄</span></a><ul class="dropdown-menu"><li><a href="our-story.html">Our Story</a></li><li><a href="what-is-ayurveda.html">What is Ayurveda?</a></li><li><a href="customer-stories.html">Customer Stories</a></li></ul></li>
+        <li class="has-dropdown"><a href="collection.html?type=hair-oil">Haircare ⌄</a><ul class="dropdown-menu haircare-dropdown"><li><a href="collection.html?type=hair-oil">Hair Oil</a></li><li><a href="collection.html?type=shampoo">Shampoo</a></li><li><a href="collection.html?type=conditioner">Conditioner</a></li><li><a href="collection.html?type=hair-mask">Hair Mask</a></li><li><a href="collection.html?type=hair-cream">Hair Cream</a></li><li><a href="collection.html?type=hair-color">Hair Color</a></li></ul></li>
+        <li><a href="collection.html?type=oral-care">Oralcare</a></li>
+        <li><a href="collection.html?type=skin-care">Skincare</a></li>
+        <li><a href="collection.html?type=wellness">Wellness</a></li>
+        <li><a href="collection.html?type=foods">Foods</a></li>
+        <li><a href="ingredients.html">Our Ingredients</a></li>
+        <li><a href="blogs.html" class="nav-active-underline">Blogs</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="collection.html?type=shop-all">Shop All</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="collection-hero" style="background: radial-gradient(circle at 75% 40%, #4d8021 0%, #1d3c0e 70%, #0d1f06 100%);">
+      <img src="assets/hero-hair.jpg" alt="The Dabur Journal" class="collection-hero-bg" />
+      <div class="container collection-hero-inner">
+        <div class="breadcrumb"><a href="index.html">Home</a> / Blog</div>
+        <h1>The Dabur Journal</h1>
+      </div>
+    </section>
+
+    <section class="container" style="padding: 3rem 0 5rem;">
+      <div style="display:flex;justify-content:flex-end;gap:1rem;margin-bottom:2rem;flex-wrap:wrap;">
+        <div class="ingredients-search"><span><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span><input type="search" id="blogSearchInput" placeholder="Search" aria-label="Search blogs" /></div>
+        <select id="blogCatSelect" class="sort-select" aria-label="Filter blogs by category">
+          <option value="All">All</option>
+          <option value="Hair Care">Hair Care</option>
+          <option value="Ayurveda">Ayurveda</option>
+        </select>
+      </div>
+
+      <div class="blogs-grid" id="journalGrid"></div>
+      <nav class="pagination" id="journalPagination" aria-label="Blog pages"></nav>
+    </section>
+  </main>
+
+  <div class="footer-wrapper" id="footer">
+    <div class="container newsletter-overlap">
+      <form class="newsletter-banner" id="newsletterForm">
+        <span class="newsletter-label">SIGN UP FOR OUR NEWSLETTER</span>
+        <input type="text" id="newsletterName" placeholder="First Name" required />
+        <input type="email" id="newsletterEmail" placeholder="youremail@email.com" required />
+        <button type="submit" class="newsletter-submit">Submit &gt;</button>
+      </form>
+      <p class="newsletter-feedback" id="newsletterFeedback" hidden></p>
+    </div>
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div class="footer-brand"><p class="footer-bio">Dabur is one of the best Ayurvedic &amp; Natural Health Care Company in India. Dabur India is also one of world leader in Ayurveda with a portfolio of over 250 products.</p></div>
+        <div class="footer-col"><h4>About</h4><ul><li><a href="our-story.html">Our Story</a></li><li><a href="what-is-ayurveda.html">What is Ayurveda?</a></li><li><a href="ingredients.html">Ingredients</a></li><li><a href="blogs.html">Blogs</a></li></ul></div>
+        <div class="footer-col"><h4>Categories</h4><ul><li><a href="collection.html?type=hair-oil">Hair Care</a></li><li><a href="collection.html?type=oral-care">Oral Care</a></li><li><a href="collection.html?type=skin-care">Skin Care</a></li><li><a href="collection.html?type=wellness">Wellness</a></li></ul></div>
+        <div class="footer-col"><h4>Policy</h4><ul><li><a href="#footer">Privacy policy</a></li><li><a href="#footer">Shipping &amp; Returns Policy</a></li></ul></div>
+      </div>
+      <div class="footer-bottom"><div class="container footer-bottom-inner"><span>Copyright 2026 © Aura Botanicals</span><span class="made-by-badge"><svg class="ui-icon" style="color:#c99846;" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.8-9.5-9.2C1 8.4 3.2 5 6.8 5c2 0 3.7 1.1 5.2 2.9C13.5 6.1 15.2 5 17.2 5 20.8 5 23 8.4 21.5 11.8 19.5 16.2 12 21 12 21z"/></svg> made by <strong>ting</strong></span></div></div>
+    </footer>
+  </div>
+
+  <button type="button" class="chat-fab" id="chatFab"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> Chat</button>
+  <div class="chat-popover" id="chatPopover" hidden><div class="chat-header"><strong>Dabur Ayurveda Advisor</strong><button type="button" id="chatCloseBtn">✕</button></div><div class="chat-messages" id="chatMessages"><div class="chat-msg bot">Explore our Ayurvedic haircare &amp; wellness articles!</div></div><form class="chat-form" id="chatForm"><input type="text" id="chatInput" placeholder="Type a message..." required /><button type="submit">Send</button></form></div>
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+  <aside class="cart-drawer" id="cartDrawer" hidden><div class="drawer-header"><h3>Your Cart</h3><button type="button" class="icon-close" id="cartCloseBtn">✕</button></div><div class="shipping-progress" id="shippingProgress"></div><div class="drawer-body" id="cartItemsContainer"></div><div class="drawer-footer"><div class="subtotal-row"><span>Subtotal</span><strong id="cartSubtotal">£. 0.00</strong></div><button type="button" class="pill-btn btn-gold full-width" id="checkoutBtn">Proceed to Checkout</button></div></aside>
+  <div class="modal-backdrop" id="modalBackdrop" hidden></div>
+  <div class="modal-dialog" id="blogModal" hidden><div class="modal-header"><h3 id="blogModalTitle">Article</h3><button type="button" class="icon-close" data-close-modal>✕</button></div><div class="modal-body" id="blogModalBody"></div></div>
+  <div class="modal-dialog" id="wishlistModal" hidden><div class="modal-header"><h3>Your Wishlist</h3><button type="button" class="icon-close" data-close-modal>✕</button></div><div class="modal-body"><p style="color:#5a635d;">Open any collection page to manage your saved items.</p></div></div>
+  <div class="modal-dialog" id="loginModal" hidden><div class="modal-header"><h3>Sign In to Dabur UK</h3><button type="button" class="icon-close" data-close-modal>✕</button></div><form class="modal-body login-form" id="loginForm"><label>Email<input type="email" id="loginEmail" required /></label><label>Password<input type="password" required /></label><button type="submit" class="pill-btn btn-forest full-width">Sign In</button></form></div>
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="shared-ui.js"></script>
+  <script>
+    const JOURNAL_POSTS = [
+      { tag: 'Hair Care', date: '08 AUG 2025', title: 'Why Rosemary is the Haircare Hero You Never Knew You Needed', excerpt: 'Frizz. Breakage. Dullness. Hair fall. We’ve all been there — standing in front of the mirror...', img: 'assets/cat-haircare.jpg', body: 'Rosemary stimulates scalp micro-circulation and pairs naturally with Amla and Coconut oils to strengthen strands.' },
+      { tag: 'Ayurveda', date: '28 MAR 2023', title: 'Benefits of fasting on the immune system', excerpt: 'What is immunity? Immunity is the state of being immune from or insusceptible to a disease...', img: 'assets/cat-skincare.jpg', body: 'Mindful Ayurvedic fasting gives digestive fire (Agni) rest while supporting seasonal resilience.' },
+      { tag: 'Hair Care', date: '28 MAR 2023', title: 'Benefits of Honey on Hair: Tips Tricks and Hacks', excerpt: 'Yes, when one thinks of honey, they think of a viscous liquid that oozes taste...', img: 'assets/ing-honey.jpg', body: 'Raw honey acts as a natural humectant, drawing hydration into dry hair shafts and sealing shine.' },
+      { tag: 'Hair Care', date: '14 JAN 2025', title: 'Weekly Oiling Rituals: Champi for Stress & Shine', excerpt: 'A gentle 10-minute warm oil scalp massage before bed nourishes roots...', img: 'assets/hero-hair.jpg', body: 'Warm Dabur Amla Gold between your palms and massage gently in circular motions twice weekly.' },
+      { tag: 'Ayurveda', date: '09 FEB 2024', title: 'The Power of Amla in Daily Rituals', excerpt: 'Discover why Indian Gooseberry has been cherished for centuries...', img: 'assets/prod-amla-oil.jpg', body: 'Rich in natural Vitamin C, Amla strengthens follicles and promotes lustrous hair.' },
+      { tag: 'Hair Care', date: '22 NOV 2024', title: 'Natural Henna Conditioning Guide', excerpt: 'Rich botanical colour without harsh ammonia...', img: 'assets/prod-sandalwood-soap.jpg', body: 'Vatika Henna coats each strand with conditioning herbs for vibrant, glossy colour.' }
+    ];
+
+    let blogCat = 'All', blogQuery = '', blogPage = 1;
+    function renderJournal() {
+      const filtered = JOURNAL_POSTS.filter((p) => (blogCat === 'All' || p.tag === blogCat) && p.title.toLowerCase().includes(blogQuery));
+      const perPage = 3;
+      const totalPages = Math.max(1, Math.ceil(filtered.length / perPage));
+      if (blogPage > totalPages) blogPage = 1;
+      const items = filtered.slice((blogPage - 1) * perPage, blogPage * perPage);
+      document.getElementById('journalGrid').innerHTML = items.map((b, i) => `
+        <article class="blog-card">
+          <div class="blog-img-wrap"><img src="${b.img}" alt="${b.title}" loading="lazy" /><span class="blog-tag">${b.tag}</span><button type="button" class="blog-share-btn" onclick="showToast('Link copied!')">↗</button></div>
+          <div class="blog-body">
+            <div class="blog-date">${b.date}</div>
+            <h3 class="blog-title">${b.title}</h3>
+            <p class="blog-excerpt">${b.excerpt}</p>
+            <button type="button" class="blog-read-link" data-post="${b.title}">Continue Reading</button>
+          </div>
+        </article>
+      `).join('');
+
+      let pag = '';
+      for (let i = 1; i <= totalPages; i++) pag += `<button type="button" class="page-btn ${i === blogPage ? 'active' : ''}" data-p="${i}">${i}</button>`;
+      document.getElementById('journalPagination').innerHTML = pag;
+    }
+
+    document.getElementById('blogCatSelect').addEventListener('change', (e) => { blogCat = e.target.value; blogPage = 1; renderJournal(); });
+    document.getElementById('blogSearchInput').addEventListener('input', (e) => { blogQuery = e.target.value.trim().toLowerCase(); blogPage = 1; renderJournal(); });
+    document.getElementById('journalPagination').addEventListener('click', (e) => { const b = e.target.closest('[data-p]'); if (b) { blogPage = Number(b.dataset.p); renderJournal(); } });
+    document.getElementById('journalGrid').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-post]');
+      if (!btn) return;
+      const post = JOURNAL_POSTS.find((p) => p.title === btn.dataset.post);
+      document.getElementById('blogModalTitle').textContent = post.title;
+      document.getElementById('blogModalBody').innerHTML = `<img src="${post.img}" style="width:100%;height:180px;object-fit:cover;border-radius:10px;margin-bottom:1rem;" /><p style="line-height:1.6;">${post.body}</p>`;
+      document.getElementById('modalBackdrop').hidden = false;
+      document.getElementById('blogModal').hidden = false;
+    });
+    renderJournal();
+  </script>
+</body>
+</html>

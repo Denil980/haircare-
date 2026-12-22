@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign in | Aura Botanicals</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Jost', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: #1f2421;
+      background: #ffffff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2.5rem 1.25rem 2rem;
+    }
+    .dabur-leaf-svg, .aura-logo-svg { width: 146px; height: auto; display: block; }
+    .signin-box {
+      width: min(390px, 100%);
+      margin: auto 0;
+    }
+    h1 {
+      font-size: 1.45rem;
+      font-weight: 600;
+      margin: 0 0 0.25rem;
+    }
+    .sub {
+      color: #6b726d;
+      font-size: 0.88rem;
+      margin: 0 0 1.4rem;
+    }
+    .shop-btn {
+      width: 100%;
+      background: #2d2218;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 0.85rem 1rem;
+      font-size: 0.96rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .shop-btn:hover { background: #4a22df; }
+    .or-line {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      margin: 1.15rem 0;
+      color: #8a928c;
+      font-size: 0.82rem;
+    }
+    .or-line::before, .or-line::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: #e5e7e5;
+    }
+    .email-row {
+      display: flex;
+      align-items: center;
+      border: 1px solid #d5d8d5;
+      border-radius: 8px;
+      padding: 0.25rem 0.5rem 0.25rem 0.9rem;
+      margin-bottom: 0.95rem;
+    }
+    .email-row:focus-within { border-color: #2d2218; }
+    .email-row input {
+      flex: 1;
+      border: none;
+      outline: none;
+      padding: 0.6rem 0;
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+    .arrow-submit {
+      background: none;
+      border: none;
+      font-size: 1.15rem;
+      cursor: pointer;
+      color: #1f2421;
+      padding: 0.35rem 0.5rem;
+    }
+    .offers-check {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-size: 0.84rem;
+      color: #363c38;
+      margin-bottom: 1.2rem;
+      cursor: pointer;
+    }
+    .terms-note {
+      text-align: center;
+      font-size: 0.76rem;
+      color: #6b726d;
+    }
+    .terms-note a { color: #6b726d; text-decoration: underline; }
+    .privacy-link {
+      font-size: 0.84rem;
+      color: #1976d2;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <a href="index.html" aria-label="Back to Dabur UK">
+    <svg viewBox="0 0 210 74" class="aura-logo-svg" aria-hidden="true"><g fill="none" stroke="#c99846" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M34,42 C34,30 34,24 34,18"/><path d="M34,22 C26,18 24,10 30,8 C32,12 34,12 34,8 C34,12 36,12 38,8 C44,10 42,18 34,22 Z"/><path d="M34,34 C24,34 18,28 18,22 C24,22 31,26 34,34 Z"/><path d="M34,34 C44,34 50,28 50,22 C44,22 37,26 34,34 Z"/></g><text x="64" y="38" fill="#251d15" font-family="'Playfair Display', serif" font-weight="600" font-size="27" letter-spacing="3">AURA</text><text x="66" y="54" fill="#6e6255" font-family="'Jost', sans-serif" font-weight="500" font-size="10.5" letter-spacing="4.2">BOTANICALS</text></svg>
+  </a>
+
+  <main class="signin-box">
+    <h1>Sign in</h1>
+    <p class="sub">Sign in or create an account</p>
+
+    <button type="button" class="shop-btn" id="shopContinueBtn">Continue with shop</button>
+
+    <div class="or-line">or</div>
+
+    <form id="emailSigninForm">
+      <div class="email-row">
+        <input type="email" id="signinEmail" placeholder="Email" required aria-label="Email" />
+        <button type="submit" class="arrow-submit" aria-label="Continue with email">→</button>
+      </div>
+      <label class="offers-check">
+        <input type="checkbox" id="offersOptIn" checked />
+        <span>Email me with news and offers</span>
+      </label>
+    </form>
+
+    <p class="terms-note">By continuing, you agree to our <a href="index.html#footer">Terms of service</a></p>
+  </main>
+
+  <a href="index.html#footer" class="privacy-link">Privacy policy</a>
+
+  <script>
+    if (localStorage.getItem('dabur_user')) {
+      window.location.href = 'account.html';
+    }
+
+    function completeSignIn(email) {
+      const user = {
+        email: email || 'denil.baby001@gmail.com',
+        marketing: document.getElementById('offersOptIn').checked,
+        addresses: []
+      };
+      localStorage.setItem('dabur_user', JSON.stringify(user));
+      window.location.href = 'account.html';
+    }
+
+    document.getElementById('shopContinueBtn').addEventListener('click', () => {
+      completeSignIn('denil.baby001@gmail.com');
+    });
+
+    document.getElementById('emailSigninForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      completeSignIn(document.getElementById('signinEmail').value.trim());
+    });
+  </script>
+</body>
+</html>

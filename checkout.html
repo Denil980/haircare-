@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout | Aura Botanicals</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Jost', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: #1f2421;
+      background: #ffffff;
+    }
+    .co-topbar {
+      border-bottom: 1px solid #e6e8e6;
+      background: #ffffff;
+    }
+    .co-topbar-inner {
+      width: min(1100px, 92%);
+      margin: 0 auto;
+      padding: 1rem 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .dabur-leaf-svg, .aura-logo-svg { width: 146px; height: auto; display: block; }
+    .bag-link {
+      font-size: 1.25rem;
+      text-decoration: none;
+      color: #c99846;
+    }
+    .co-split {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      min-height: calc(100vh - 76px);
+    }
+    .co-left {
+      padding: 2rem 3.5rem 4rem;
+      max-width: 640px;
+      margin-left: auto;
+      width: 100%;
+    }
+    .co-right {
+      background: #f5f5f5;
+      border-left: 1px solid #e6e8e6;
+      padding: 2.25rem 3rem 4rem;
+    }
+    .co-right-inner {
+      max-width: 420px;
+    }
+    .express-label {
+      text-align: center;
+      font-size: 0.78rem;
+      color: #6b726d;
+      margin-bottom: 0.65rem;
+    }
+    .express-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.65rem;
+      margin-bottom: 1.2rem;
+    }
+    .express-btn {
+      border: none;
+      border-radius: 6px;
+      padding: 0.75rem;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .exp-shop { background: #2d2218; color: #fff; }
+    .exp-paypal { background: #ffc439; color: #003087; }
+    .exp-gpay { background: #000000; color: #fff; }
+    .or-line {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      margin: 1rem 0 1.4rem;
+      color: #7c847f;
+      font-size: 0.78rem;
+    }
+    .or-line::before, .or-line::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: #e5e7e5;
+    }
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin: 0 0 0.7rem;
+    }
+    .sec-head h2 {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+    .sec-head a {
+      font-size: 0.85rem;
+      color: #c99846;
+    }
+    .co-field {
+      width: 100%;
+      border: 1px solid #d5d8d5;
+      border-radius: 6px;
+      padding: 0.78rem 0.9rem;
+      font-family: inherit;
+      font-size: 0.92rem;
+      margin-bottom: 0.75rem;
+      background: #ffffff;
+    }
+    .co-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+    }
+    .co-check {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.85rem;
+      color: #363c38;
+      margin-bottom: 1.6rem;
+    }
+    .pay-now-btn {
+      width: 100%;
+      background: #2d2218;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      padding: 0.95rem 1.25rem;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 0.75rem;
+    }
+    .pay-now-btn:hover { background: #463526; }
+    .summary-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+    .summary-thumb-wrap {
+      position: relative;
+      width: 60px;
+      height: 60px;
+      background: #ffffff;
+      border: 1px solid #e1e3e1;
+      border-radius: 8px;
+      padding: 4px;
+      flex-shrink: 0;
+    }
+    .summary-thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    .summary-qty-badge {
+      position: absolute;
+      top: -7px;
+      right: -7px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #1f2421;
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 600;
+      display: grid;
+      place-items: center;
+    }
+    .discount-row {
+      display: flex;
+      gap: 0.65rem;
+      margin: 1.35rem 0;
+    }
+    .discount-row input {
+      flex: 1;
+      margin-bottom: 0;
+    }
+    .apply-btn {
+      border: 1px solid #d5d8d5;
+      background: #ededed;
+      color: #5a635d;
+      border-radius: 6px;
+      padding: 0 1rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .sum-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      margin-bottom: 0.55rem;
+    }
+    .sum-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-top: 0.85rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid #e0e2e0;
+    }
+    .tax-note {
+      font-size: 0.76rem;
+      color: #6b726d;
+      margin-top: 0.25rem;
+    }
+    @media (max-width: 900px) {
+      .co-split { grid-template-columns: 1fr; }
+      .co-left { padding: 1.5rem; margin: 0 auto; }
+      .co-right { border-left: none; border-top: 1px solid #e6e8e6; padding: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="co-topbar">
+    <div class="co-topbar-inner">
+      <a href="index.html" aria-label="Dabur UK Home">
+        <svg viewBox="0 0 210 74" class="aura-logo-svg" aria-hidden="true"><g fill="none" stroke="#c99846" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M34,42 C34,30 34,24 34,18"/><path d="M34,22 C26,18 24,10 30,8 C32,12 34,12 34,8 C34,12 36,12 38,8 C44,10 42,18 34,22 Z"/><path d="M34,34 C24,34 18,28 18,22 C24,22 31,26 34,34 Z"/><path d="M34,34 C44,34 50,28 50,22 C44,22 37,26 34,34 Z"/></g><text x="64" y="38" fill="#251d15" font-family="'Playfair Display', serif" font-weight="600" font-size="27" letter-spacing="3">AURA</text><text x="66" y="54" fill="#6e6255" font-family="'Jost', sans-serif" font-weight="500" font-size="10.5" letter-spacing="4.2">BOTANICALS</text></svg>
+      </a>
+      <a href="cart.html" class="bag-link" aria-label="Return to Cart"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></a>
+    </div>
+  </header>
+
+  <main class="co-split">
+    <section class="co-left">
+      <div class="express-label">Express checkout</div>
+      <div class="express-grid">
+        <button type="button" class="express-btn exp-shop" data-exp>shop Pay</button>
+        <button type="button" class="express-btn exp-paypal" data-exp>PayPal</button>
+        <button type="button" class="express-btn exp-gpay" data-exp>G Pay</button>
+      </div>
+      <div class="or-line">OR</div>
+
+      <form id="checkoutForm">
+        <div class="sec-head">
+          <h2>Contact</h2>
+          <a href="login.html">Sign in</a>
+        </div>
+        <input type="email" id="coEmail" class="co-field" placeholder="Email" required />
+        <label class="co-check">
+          <input type="checkbox" checked />
+          <span>Email me with news and offers</span>
+        </label>
+
+        <div class="sec-head"><h2>Delivery</h2></div>
+        <select class="co-field" aria-label="Country/Region">
+          <option>United Kingdom</option>
+          <option>Ireland</option>
+        </select>
+        <div class="co-row-2">
+          <input type="text" class="co-field" placeholder="First name" required />
+          <input type="text" class="co-field" placeholder="Last name" required />
+        </div>
+        <input type="text" class="co-field" placeholder="Address" required />
+        <input type="text" class="co-field" placeholder="Apartment, suite, etc. (optional)" />
+        <div class="co-row-2">
+          <input type="text" class="co-field" placeholder="City" required />
+          <input type="text" class="co-field" placeholder="Postcode" required />
+        </div>
+
+        <button type="submit" class="pay-now-btn">Pay now</button>
+      </form>
+    </section>
+
+    <aside class="co-right">
+      <div class="co-right-inner">
+        <div id="coSummaryItems"></div>
+
+        <div class="discount-row">
+          <input type="text" id="discountInput" class="co-field" placeholder="Discount code" />
+          <button type="button" class="apply-btn" id="applyDiscountBtn">Apply</button>
+        </div>
+
+        <div class="sum-line">
+          <span>Subtotal · <span id="coItemCount">0</span> items</span>
+          <span id="coSubtotal">£0.00</span>
+        </div>
+        <div class="sum-line">
+          <span>Shipping</span>
+          <span id="coShipping" style="color:#6b726d;">Enter shipping address</span>
+        </div>
+        <div class="sum-total">
+          <span>Total</span>
+          <span><small style="font-weight:400;font-size:0.74rem;color:#6b726d;">GBP</small> <span id="coTotal">£0.00</span></span>
+        </div>
+        <div class="tax-note" id="coTaxNote">Including £0.00 in taxes</div>
+      </div>
+    </aside>
+  </main>
+
+  <script>
+    const cart = JSON.parse(localStorage.getItem('dabur_cart') || '[]');
+    const user = JSON.parse(localStorage.getItem('dabur_user') || 'null');
+    if (user && user.email) document.getElementById('coEmail').value = user.email;
+
+    let discountPct = 0;
+    function renderSummary() {
+      const itemsEl = document.getElementById('coSummaryItems');
+      const qty = cart.reduce((s, i) => s + i.qty, 0);
+      const rawSub = cart.reduce((s, i) => s + i.qty * i.price, 0);
+      const sub = rawSub * (1 - discountPct);
+      const tax = sub / 6;
+
+      itemsEl.innerHTML = cart.map((item) => `
+        <div class="summary-item">
+          <div style="display:flex;align-items:center;gap:0.85rem;">
+            <div class="summary-thumb-wrap">
+              <img src="${item.image}" alt="${item.name}" />
+              <span class="summary-qty-badge">${item.qty}</span>
+            </div>
+            <div>
+              <div style="font-size:0.9rem;font-weight:500;">${item.name}</div>
+              <div style="font-size:0.78rem;color:#6b726d;">${item.size}</div>
+            </div>
+          </div>
+          <div style="font-size:0.9rem;font-weight:500;">£${(item.qty * item.price).toFixed(2)}</div>
+        </div>
+      `).join('') || '<p style="color:#6b726d;">Your cart is empty.</p>';
+
+      document.getElementById('coItemCount').textContent = qty;
+      document.getElementById('coSubtotal').textContent = `£${sub.toFixed(2)}`;
+      document.getElementById('coTotal').textContent = `£${sub.toFixed(2)}`;
+      document.getElementById('coTaxNote').textContent = `Including £${tax.toFixed(2)} in taxes`;
+    }
+
+    document.getElementById('applyDiscountBtn').addEventListener('click', () => {
+      const code = document.getElementById('discountInput').value.trim().toUpperCase();
+      if (code === 'DABUR10') {
+        discountPct = 0.1;
+        renderSummary();
+      }
+    });
+
+    function finishOrder() {
+      localStorage.setItem('dabur_cart', '[]');
+      alert('Order confirmed! Thank you for shopping with Dabur UK.');
+      window.location.href = 'index.html';
+    }
+
+    document.getElementById('checkoutForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      finishOrder();
+    });
+    document.querySelectorAll('[data-exp]').forEach((b) => b.addEventListener('click', finishOrder));
+
+    renderSummary();
+  </script>
+</body>
+</html>
