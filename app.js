@@ -5,6 +5,7 @@ const PRODUCTS = [
     category: 'Haircare',
     rating: 2,
     image: 'assets/prod-amla-jasmine.jpg',
+    hoverImage: 'assets/cat-haircare.jpg',
     sizes: [
       { label: '200 ml', price: 5.49 }
     ],
@@ -16,6 +17,7 @@ const PRODUCTS = [
     category: 'Haircare',
     rating: 5,
     image: 'assets/prod-amla-oil.jpg',
+    hoverImage: 'assets/cat-haircare.jpg',
     sizes: [
       { label: '100 ml', price: 3.49 },
       { label: '200 ml', price: 5.29 },
@@ -29,6 +31,7 @@ const PRODUCTS = [
     category: 'Haircare',
     rating: 5,
     image: 'assets/prod-amla-gold.jpg',
+    hoverImage: 'assets/ing-nuts.jpg',
     sizes: [
       { label: '200 ml', price: 5.49 },
       { label: '300 ml', price: 7.49 }
@@ -41,6 +44,7 @@ const PRODUCTS = [
     category: 'Skincare',
     rating: 5,
     image: 'assets/prod-olive-soap.jpg',
+    hoverImage: 'assets/cat-skincare.jpg',
     sizes: [
       { label: '100 g', price: 2.99 }
     ],
@@ -52,6 +56,7 @@ const PRODUCTS = [
     category: 'Skincare',
     rating: 2,
     image: 'assets/prod-sandalwood-soap.jpg',
+    hoverImage: 'assets/ing-nuts.jpg',
     sizes: [
       { label: '100 g', price: 2.99 }
     ],
@@ -63,6 +68,7 @@ const PRODUCTS = [
     category: 'Oralcare',
     rating: 5,
     image: 'assets/cat-oralcare.jpg',
+    hoverImage: 'assets/hover-oralcare-clove.jpg',
     sizes: [
       { label: '100 g', price: 2.49 },
       { label: '200 g', price: 3.99 }
@@ -75,6 +81,7 @@ const PRODUCTS = [
     category: 'Wellness',
     rating: 5,
     image: 'assets/cat-wellness.jpg',
+    hoverImage: 'assets/ing-honey.jpg',
     sizes: [
       { label: '60 caps', price: 8.99 }
     ],
@@ -86,6 +93,7 @@ const PRODUCTS = [
     category: 'Food',
     rating: 4,
     image: 'assets/cat-foods.jpg',
+    hoverImage: 'assets/ing-lemons.jpg',
     sizes: [
       { label: '500 ml', price: 6.49 }
     ],
@@ -94,17 +102,17 @@ const PRODUCTS = [
 ];
 
 const MILESTONES = [
-  { year: 1884, text: 'We strongly believe in the ‘science of ayurveda’ enabling us to have the world’s largest herbal and natural product portfolio.' },
-  { year: 1896, text: 'Dr. S.K. Burman established Dabur’s first Ayurvedic manufacturing unit in Kolkata to bring affordable natural remedies to every home.' },
-  { year: 1920, text: 'Pioneered scientific standardization of classical Ayurvedic formulations with modern quality testing.' },
-  { year: 1940, text: 'Launched Dabur Amla Hair Oil, soon becoming an iconic household secret for strong, lustrous hair.' },
-  { year: 1956, text: 'Expanded research labs to bridge ancient Vedic botanicals with contemporary clinical validation.' },
-  { year: 1972, text: 'Introduced Dabur Chyawanprash and herbal oral care across international communities.' },
-  { year: 1986, text: 'Built sustainable botanical farming partnerships with thousands of rural herbal cultivators.' },
-  { year: 1998, text: 'Unveiled the Dabur leaf emblem symbolizing growth, purity, and harmony with nature.' },
-  { year: 2006, text: 'Expanded Vatika Naturals across Europe and the UK for olive, almond, and sandalwood personal care.' },
-  { year: 2015, text: 'Surpassed 250+ Ayurvedic and natural wellness formulations trusted across 100+ countries.' },
-  { year: 2022, text: 'Committed to 100% recyclable packaging and carbon-neutral herbal sourcing across our UK & global range.' }
+  { year: 1884, text: 'We strongly believe in the ‘science of ayurveda’ enabling us to have the world’s largest herbal and natural product portfolio.', productImg: '', productName: '' },
+  { year: 1896, text: 'Dr. S.K. Burman established Dabur’s first Ayurvedic manufacturing unit in Kolkata to bring affordable natural remedies to every home.', productImg: 'assets/prod-sandalwood-soap.jpg', productName: 'Sandalwood Natural Soap' },
+  { year: 1920, text: 'Pioneered scientific standardization of classical Ayurvedic formulations with modern quality testing.', productImg: 'assets/cat-wellness.jpg', productName: 'Ayurvedic Wellness Formulations' },
+  { year: 1940, text: 'Launched Dabur Amla Hair Oil, soon becoming an iconic household secret for strong, lustrous hair.', productImg: 'assets/prod-amla-oil.jpg', productName: 'Dabur Amla Hair Oil' },
+  { year: 1956, text: 'Expanded research labs to bridge ancient Vedic botanicals with contemporary clinical validation.', productImg: 'assets/prod-amla-gold.jpg', productName: 'Dabur Amla Gold Hair Oil' },
+  { year: 1972, text: 'Introduced Dabur Chyawanprash and herbal oral care across international communities.', productImg: 'assets/cat-oralcare.jpg', productName: 'Dabur Red Herbal Toothpaste' },
+  { year: 1986, text: 'Built sustainable botanical farming partnerships with thousands of rural herbal cultivators.', productImg: 'assets/cat-foods.jpg', productName: 'Pure Botanical Sesame & Honey' },
+  { year: 1998, text: 'Unveiled the Dabur leaf emblem symbolizing growth, purity, and harmony with nature.', productImg: 'assets/prod-amla-jasmine.jpg', productName: 'Amla Jasmine Hair Oil' },
+  { year: 2006, text: 'Expanded Vatika Naturals across Europe and the UK for olive, almond, and sandalwood personal care.', productImg: 'assets/prod-olive-soap.jpg', productName: 'Olive & Herbal Skin Care' },
+  { year: 2015, text: 'Surpassed 250+ Ayurvedic and natural wellness formulations trusted across 100+ countries.', productImg: 'assets/cat-haircare.jpg', productName: 'Botanical Haircare Range' },
+  { year: 2022, text: 'Committed to 100% recyclable packaging and carbon-neutral herbal sourcing across our UK & global range.', productImg: 'assets/cat-skincare.jpg', productName: 'Sustainable Skincare Rituals' }
 ];
 
 const STORIES = [
@@ -186,7 +194,8 @@ function renderProducts() {
           </button>
         </div>
         <div class="product-img-box">
-          <img src="${p.image}" alt="${p.name}" loading="lazy" />
+          <img src="${p.image}" alt="${p.name}" class="product-img-primary" loading="lazy" />
+          <img src="${p.hoverImage || p.image}" alt="${p.name} ingredients" class="product-img-hover" loading="lazy" />
         </div>
         <h3 class="product-title">${p.name}</h3>
         <div class="size-pills">
@@ -557,12 +566,42 @@ function renderArc() {
     return `<circle cx="${pt.x}" cy="${pt.y}" r="${idx === state.milestoneIdx ? 6 : 4.5}" class="arc-dot ${idx === state.milestoneIdx ? 'active' : ''}" data-milestone="${idx}" />`;
   }).join('');
 
+  const active = MILESTONES[state.milestoneIdx];
   const activePt = getArcPoint(state.milestoneIdx);
   dragHandleWrap.style.left = `${(activePt.x / 700) * 100}%`;
   dragHandleWrap.style.top = `${(activePt.y / 370) * 100}%`;
-  dragHandleWrap.setAttribute('aria-valuenow', MILESTONES[state.milestoneIdx].year);
-  heritageYearEl.textContent = MILESTONES[state.milestoneIdx].year;
-  heritageCopyEl.textContent = MILESTONES[state.milestoneIdx].text;
+  dragHandleWrap.setAttribute('aria-valuenow', active.year);
+  heritageYearEl.textContent = active.year;
+  heritageCopyEl.textContent = active.text;
+
+  const treeSvg = document.getElementById('heritageTreeSvg');
+  const prodStage = document.getElementById('heritageProductStage');
+  const prodImg = document.getElementById('heritageProductImg');
+  const prodLabel = document.getElementById('heritageProductLabel');
+  const dragKnob = document.getElementById('dragKnob');
+  const dragTreeSvg = document.getElementById('dragTreeSvg');
+  const dragKnobImg = document.getElementById('dragKnobImg');
+
+  if (active.productImg) {
+    treeSvg.style.display = 'none';
+    prodImg.src = active.productImg;
+    prodImg.alt = active.productName;
+    prodLabel.textContent = active.productName;
+    prodStage.hidden = false;
+    prodStage.style.animation = 'none';
+    void prodStage.offsetWidth;
+    prodStage.style.animation = '';
+    dragKnob.classList.add('has-product');
+    dragTreeSvg.style.display = 'none';
+    dragKnobImg.src = active.productImg;
+    dragKnobImg.hidden = false;
+  } else {
+    treeSvg.style.display = '';
+    prodStage.hidden = true;
+    dragKnob.classList.remove('has-product');
+    dragTreeSvg.style.display = '';
+    dragKnobImg.hidden = true;
+  }
 }
 
 arcDotsGroup.addEventListener('click', (e) => {
@@ -747,3 +786,82 @@ renderArc();
 renderStories();
 updateCartUI();
 updateWishlistUI();
+
+/* Quiz Section Slide-From-Right & Auto-Rotating Image */
+(function initQuizSectionMotion() {
+  const quizSection = document.getElementById('quiz-section');
+  if (!quizSection) return;
+
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        quizSection.classList.add('in-view');
+      }
+    });
+  }, { threshold: 0.15 });
+  obs.observe(quizSection);
+
+  const slides = quizSection.querySelectorAll('.quiz-image-wrap img.quiz-slide');
+  if (slides.length < 2) return;
+  let idx = 0;
+  setInterval(() => {
+    slides[idx].classList.remove('active');
+    idx = (idx + 1) % slides.length;
+    slides[idx].classList.add('active');
+  }, 4200);
+})();
+
+/* Heritage Bowl Scroll-Driven Slow Inertial Skating Glide (Bottom -> Top Center) */
+(function initLegacyBowlMotion() {
+  const heritage = document.getElementById('heritage');
+  const bowl = document.getElementById('legacyBowlWrap');
+  if (!heritage || !bowl) return;
+
+  let curT = 0;
+  let targetT = 0;
+  let rafId = 0;
+
+  function computeTarget() {
+    const rect = heritage.getBoundingClientRect();
+    const vh = window.innerHeight || 800;
+    const startY = vh * 0.78;
+    const endY = vh * 0.14;
+    const raw = (startY - rect.top) / (startY - endY);
+    targetT = Math.max(0, Math.min(1, raw));
+  }
+
+  function tick() {
+    rafId = 0;
+    const diff = targetT - curT;
+    if (Math.abs(diff) < 0.0008) {
+      curT = targetT;
+    } else {
+      curT += diff * 0.045;
+      rafId = requestAnimationFrame(tick);
+    }
+
+    const eased = 1 - Math.pow(1 - curT, 3);
+    const ty = (1 - eased) * 420;
+    const tx = Math.sin(eased * Math.PI) * 65 - (1 - eased) * 75;
+    const rot = Math.sin(eased * Math.PI) * 5 - (1 - eased) * 10;
+    const scale = 0.76 + eased * 0.24;
+    const op = Math.min(1, curT * 2.5);
+
+    bowl.style.setProperty('--bowl-tx', `${tx.toFixed(1)}px`);
+    bowl.style.setProperty('--bowl-ty', `${ty.toFixed(1)}px`);
+    bowl.style.setProperty('--bowl-rot', `${rot.toFixed(2)}deg`);
+    bowl.style.setProperty('--bowl-scale', scale.toFixed(3));
+    bowl.style.setProperty('--bowl-op', op.toFixed(3));
+  }
+
+  function onScrollBowl() {
+    computeTarget();
+    if (!rafId) rafId = requestAnimationFrame(tick);
+  }
+
+  window.addEventListener('scroll', onScrollBowl, { passive: true });
+  window.addEventListener('resize', onScrollBowl, { passive: true });
+  computeTarget();
+  curT = targetT;
+  tick();
+})();

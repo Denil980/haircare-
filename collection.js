@@ -289,6 +289,45 @@ function applyCollectionMeta() {
 const collectionGrid = document.getElementById('collectionGrid');
 const paginationEl = document.getElementById('pagination');
 
+function getHoverImage(p) {
+  const map = {
+    'vatika-coconut': 'assets/cat-skincare.jpg',
+    'amla-gold': 'assets/ing-nuts.jpg',
+    'amla-oil': 'assets/cat-haircare.jpg',
+    'vatika-castor': 'assets/ing-castor.jpg',
+    'vatika-cactus': 'assets/ing-aloe.jpg',
+    'vatika-garlic': 'assets/cat-haircare.jpg',
+    'amla-jasmine': 'assets/cat-haircare.jpg',
+    'amla-kids': 'assets/ing-honey.jpg',
+    'vatika-curls-oil': 'assets/ing-nuts.jpg',
+    'vatika-blackseed-shampoo': 'assets/cat-haircare.jpg',
+    'vatika-garlic-shampoo': 'assets/ing-aloe.jpg',
+    'vatika-curls-shampoo': 'assets/ing-nuts.jpg',
+    'vatika-olive-cond': 'assets/cat-skincare.jpg',
+    'vatika-curls-cond': 'assets/ing-honey.jpg',
+    'vatika-eggnutrition-mask': 'assets/ing-nuts.jpg',
+    'vatika-garlic-mask': 'assets/ing-honey.jpg',
+    'vatika-olive-cream': 'assets/cat-skincare.jpg',
+    'vatika-curls-cream': 'assets/ing-nuts.jpg',
+    'vatika-henna-black': 'assets/ing-aloe.jpg',
+    'vatika-henna-brown': 'assets/ing-castor.jpg',
+    'dabur-miswak': 'assets/hover-oralcare-clove.jpg',
+    'dabur-ayurvedic-paste': 'assets/hover-oralcare-clove.jpg',
+    'dabur-promise': 'assets/hover-oralcare-clove.jpg',
+    'dabur-red-oral': 'assets/hover-oralcare-clove.jpg',
+    'vatika-blackseed-soap': 'assets/cat-skincare.jpg',
+    'vatika-almond-soap': 'assets/ing-nuts.jpg',
+    'vatika-neem-soap': 'assets/ing-aloe.jpg',
+    'vatika-olive-skin': 'assets/cat-skincare.jpg',
+    'vatika-sandalwood-skin': 'assets/ing-nuts.jpg',
+    'honitus-ginger': 'assets/cat-wellness.jpg',
+    'honitus-honey': 'assets/ing-honey.jpg',
+    'honitus-orange': 'assets/ing-lemons.jpg',
+    'dabur-sesame-foods': 'assets/cat-foods.jpg'
+  };
+  return map[p.id] || 'assets/cat-haircare.jpg';
+}
+
 function getFilteredProducts() {
   let list = state.type === 'shop-all'
     ? [...CATALOG]
@@ -332,7 +371,8 @@ function renderCatalog() {
             </button>
           </div>
           <div class="product-img-box">
-            <img src="${p.image}" alt="${p.name}" loading="lazy" />
+            <img src="${p.image}" alt="${p.name}" class="product-img-primary" loading="lazy" />
+            <img src="${getHoverImage(p)}" alt="${p.name} ingredients" class="product-img-hover" loading="lazy" />
           </div>
           <h3 class="product-title">${p.name}</h3>
           <div class="size-pills">
@@ -794,3 +834,27 @@ renderCatalog();
 renderBlogs();
 updateCartUI();
 updateWishlistUI();
+
+/* Quiz Section Slide-From-Right & Auto-Rotating Image */
+(function initQuizSectionMotion() {
+  const quizSection = document.getElementById('quiz-section');
+  if (!quizSection) return;
+
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        quizSection.classList.add('in-view');
+      }
+    });
+  }, { threshold: 0.15 });
+  obs.observe(quizSection);
+
+  const slides = quizSection.querySelectorAll('.quiz-image-wrap img.quiz-slide');
+  if (slides.length < 2) return;
+  let idx = 0;
+  setInterval(() => {
+    slides[idx].classList.remove('active');
+    idx = (idx + 1) % slides.length;
+    slides[idx].classList.add('active');
+  }, 4200);
+})();

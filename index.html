@@ -6,7 +6,7 @@
   <title>Aura Botanicals | Natural &amp; Ayurvedic Haircare, Skincare &amp; Wellness</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&family=Rufina:wght@400;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -60,7 +60,7 @@
             <path d="M34,34 C44,34 50,28 50,22 C44,22 37,26 34,34 Z" />
           </g>
           <text x="64" y="38" fill="#251d15" font-family="'Playfair Display', serif" font-weight="600" font-size="27" letter-spacing="3">AURA</text>
-          <text x="66" y="54" fill="#6e6255" font-family="'Jost', sans-serif" font-weight="500" font-size="10.5" letter-spacing="4.2">BOTANICALS</text>
+          <text x="66" y="54" fill="#6e6255" font-family="Outfit, Assistant, sans-serif" font-weight="500" font-size="10.5" letter-spacing="4.2">BOTANICALS</text>
         </svg>
       </a>
 
@@ -105,7 +105,7 @@
 
     <nav class="main-nav container" aria-label="Main navigation">
       <ul class="nav-list">
-        <li class="has-dropdown"><a href="our-story.html">About Us <span class="chevron">⌄</span></a><ul class="dropdown-menu"><li><a href="our-story.html">Our Story</a></li><li><a href="what-is-ayurveda.html">What is Ayurveda?</a></li><li><a href="customer-stories.html">Customer Stories</a></li></ul></li><li class="has-dropdown">
+        <li class="has-dropdown"><a href="our-story.html">About Us <span class="chevron">⌄</span></a><ul class="dropdown-menu"><li><a href="our-story.html">Our Story</a></li><li><a href="what-is-ayurveda.html">Ayurveda</a></li><li><a href="customer-stories.html">CSR Initiatives</a></li></ul></li><li class="has-dropdown">
           <a href="collection.html?type=hair-oil">Haircare <span class="chevron">⌄</span></a>
           <ul class="dropdown-menu haircare-dropdown">
             <li><a href="collection.html?type=hair-oil">Hair Oil</a></li>
@@ -203,6 +203,9 @@
     <!-- Heritage Interactive Timeline Arc -->
     <section class="heritage-section" id="heritage">
       <div class="container heritage-inner">
+        <div class="legacy-bowl-wrap" id="legacyBowlWrap">
+          <img src="assets/legacy-bowl.png" alt="Ayurvedic wooden mortar bowl with fresh leaves" />
+        </div>
         <h2 class="heritage-title">Our Ayurvedic Legacy</h2>
         <div class="arc-stage" id="arcStage">
           <svg class="arc-svg" viewBox="0 0 700 370" aria-label="Interactive heritage timeline from 1884 to 2022">
@@ -214,8 +217,8 @@
           <!-- Draggable / Active Handle -->
           <div class="drag-handle-wrap" id="dragHandleWrap" role="slider" tabindex="0" aria-label="Timeline year selector" aria-valuemin="1884" aria-valuemax="2022" aria-valuenow="1884">
             <span class="drag-label">DRAG</span>
-            <div class="drag-knob">
-              <svg viewBox="0 0 40 40" class="tree-mini-svg" aria-hidden="true">
+            <div class="drag-knob" id="dragKnob">
+              <svg viewBox="0 0 40 40" class="tree-mini-svg" id="dragTreeSvg" aria-hidden="true">
                 <path d="M20,30 L20,17 M20,23 L14,18 M20,21 L26,17" stroke="#d97228" stroke-width="2.2" fill="none" stroke-linecap="round" />
                 <circle cx="14" cy="13" r="3" fill="#2f8b3c" />
                 <circle cx="20" cy="9" r="3.4" fill="#2f8b3c" />
@@ -223,15 +226,16 @@
                 <circle cx="11" cy="17" r="2.2" fill="#4aa654" />
                 <circle cx="29" cy="17" r="2.2" fill="#4aa654" />
               </svg>
+              <img id="dragKnobImg" class="drag-knob-img" alt="" hidden />
             </div>
           </div>
 
           <span class="arc-bound arc-bound-left">1884</span>
           <span class="arc-bound arc-bound-right">2022</span>
 
-          <!-- Center Tree Crest & Year -->
+          <!-- Center Tree Crest / Milestone Product & Year -->
           <div class="heritage-center">
-            <svg viewBox="0 0 120 96" class="heritage-tree-svg" aria-hidden="true">
+            <svg viewBox="0 0 120 96" class="heritage-tree-svg" id="heritageTreeSvg" aria-hidden="true">
               <g fill="#38943d">
                 <ellipse cx="60" cy="14" rx="5" ry="3" />
                 <ellipse cx="47" cy="18" rx="5" ry="3" transform="rotate(-20 47 18)" />
@@ -250,6 +254,10 @@
               <path d="M55,74 C56,60 54,52 40,40 C48,44 55,50 59,56 C58,44 58,34 60,26 C62,34 62,44 61,56 C65,50 72,44 80,40 C66,52 64,60 65,74 Z" fill="#e06f24" />
               <text x="60" y="91" text-anchor="middle" fill="#175b26" font-family="'Playfair Display', serif" font-style="italic" font-weight="700" font-size="23">Aura</text>
             </svg>
+            <div class="heritage-product-stage" id="heritageProductStage" hidden>
+              <img id="heritageProductImg" alt="" />
+              <span class="heritage-product-label" id="heritageProductLabel"></span>
+            </div>
             <div class="heritage-year" id="heritageYear">1884</div>
           </div>
         </div>
@@ -260,6 +268,55 @@
         <button type="button" class="pill-btn btn-gold" id="heritageLearnMoreBtn">Learn More</button>
       </div>
     </section>
+
+    <!-- Overlapping Trust Badges Strip -->
+    <div class="container trust-overlap-wrap">
+      <div class="trust-badges-card" aria-label="Our Quality Promise">
+        <div class="trust-badge-item">
+          <div class="trust-badge-circle">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 12h8M21 12v8l-6.5 11.5A3 3 0 0 0 17.1 36h13.8a3 3 0 0 0 2.6-4.5L27 20v-8"/>
+              <path d="M16.5 29c3-1.8 5.5 1.5 8 0s4.5-1 7 0"/>
+              <path d="M24 12c0-4 3-7 7-7-1 3.5-3.5 5.5-7 7z"/>
+              <path d="M24 12c0-3.5-2.5-6-6-6 .8 3 3 4.8 6 6z"/>
+            </svg>
+          </div>
+          <span class="trust-badge-label">Clinically Proven<br />Ingredients</span>
+        </div>
+        <div class="trust-badge-item">
+          <div class="trust-badge-circle">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 33c-2-5 1-11 7-12 2-6 1-11-2-13 3.5 0 6.5 4 7 10 2.5-4.5 5-8 8-8-1.5 3.5-2.5 7.5-4.5 11 4.5 1.2 6.5 5.5 4.5 9.5-.8 1.5-2.2 2.5-4 2.5H16.5c-1.5 0-2.5-.8-2.5-2z"/>
+              <circle cx="13.5" cy="29.5" r="2.2"/>
+              <circle cx="31.5" cy="25.5" r="0.9" fill="currentColor" stroke="none"/>
+            </svg>
+          </div>
+          <span class="trust-badge-label">Cruelty<br />Free</span>
+        </div>
+        <div class="trust-badge-item">
+          <div class="trust-badge-circle">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M24 10l2.8 2.4 3.6-.5 1.2 3.4 3.4 1.2-.5 3.6L37 23l-2.5 2.8.5 3.6-3.4 1.2-1.2 3.4-3.6-.5L24 36l-2.8-2.5-3.6.5-1.2-3.4-3.4-1.2.5-3.6L11 23l2.5-2.9-.5-3.6 3.4-1.2 1.2-3.4 3.6.5z"/>
+              <circle cx="24" cy="23" r="5"/>
+              <path d="M19 33l-2 9 7-3.5 7 3.5-2-9"/>
+            </svg>
+          </div>
+          <span class="trust-badge-label">Ayush<br />Certified</span>
+        </div>
+        <div class="trust-badge-item">
+          <div class="trust-badge-circle">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 24h24c0 7.2-5.4 12.5-12 12.5S12 31.2 12 24z"/>
+              <path d="M18 35.5h12"/>
+              <path d="M28 24l6.5-9.5 3.2 2.2L32.5 24"/>
+              <path d="M19 24c0-5-3-8.5-7-9 0 4 2.5 7.5 7 9z"/>
+              <path d="M22 24c.5-4 2.8-6.8 6.2-7.2-.2 3.4-2.2 6-6.2 7.2z"/>
+            </svg>
+          </div>
+          <span class="trust-badge-label">100%<br />Ayurvedic</span>
+        </div>
+      </div>
+    </div>
 
     <!-- Our Most Popular Innovations -->
     <section class="popular-section container" id="popular">
@@ -282,31 +339,31 @@
 
     <!-- Ayurveda - Our Inspiration in Action -->
     <section class="ayurveda-section container" id="ayurveda">
-      <div class="ayurveda-text">
-        <h2>Ayurveda – our<br />inspiration in action</h2>
-        <p>‘Ayurveda’ or the ‘science of life’ focuses on the science of healing and longevity becoming the essence of all our products.</p>
-        <button type="button" class="pill-btn btn-gold-outline" id="ingredientsModalBtn">Learn More About Ingredients</button>
+      <div class="ayurveda-col-1">
+        <div class="ayurveda-text">
+          <h2>Ayurveda – our<br />inspiration in action</h2>
+          <p>‘Ayurveda’ or the ‘science of life’ focuses on the science of healing and longevity becoming the essence of all our products.</p>
+          <button type="button" class="pill-btn btn-gold-outline" id="ingredientsModalBtn">Learn More About Ingredients</button>
+        </div>
+        <img src="assets/ing-honey.jpg" alt="Raw golden honeycomb" class="ing-card ing-honey" loading="lazy" />
       </div>
 
-      <div class="ayurveda-collage">
-        <div class="collage-col collage-col-left">
-          <img src="assets/ing-lemons.jpg" alt="Fresh citrus lemons" class="ing-card ing-lemons" loading="lazy" />
-          <div class="collage-bottom-pair">
-            <img src="assets/ing-honey.jpg" alt="Raw golden honeycomb" class="ing-card ing-honey" loading="lazy" />
-            <img src="assets/ing-aloe.jpg" alt="Fresh aloe vera leaves" class="ing-card ing-aloe" loading="lazy" />
-          </div>
-        </div>
-        <div class="collage-col collage-col-right">
-          <img src="assets/ing-nuts.jpg" alt="Natural macadamia and walnuts" class="ing-card ing-nuts" loading="lazy" />
-          <img src="assets/ing-castor.jpg" alt="Red castor botanicals" class="ing-card ing-castor" loading="lazy" />
-        </div>
+      <div class="ayurveda-col-2">
+        <img src="assets/ing-lemons.jpg" alt="Fresh citrus lemons" class="ing-card ing-lemons" loading="lazy" />
+        <img src="assets/ing-aloe.jpg" alt="Fresh aloe vera leaves" class="ing-card ing-aloe" loading="lazy" />
+      </div>
+
+      <div class="ayurveda-col-3">
+        <img src="assets/ing-nuts.jpg" alt="Natural macadamia and walnuts" class="ing-card ing-nuts" loading="lazy" />
+        <img src="assets/ing-castor.jpg" alt="Red castor botanicals" class="ing-card ing-castor" loading="lazy" />
       </div>
     </section>
 
     <!-- Recognise the Problems and Resolve Them -->
     <section class="quiz-section container" id="quiz-section">
       <div class="quiz-image-wrap">
-        <img src="assets/quiz-mirror.jpg" alt="Woman inspecting skin and hair in round mirror" loading="lazy" />
+        <img src="assets/quiz-mirror.jpg" alt="Woman inspecting skin and hair in round mirror" class="quiz-slide active" loading="lazy" />
+        <img src="assets/quiz-hair-problem.jpg" alt="Woman gently running hands through dry hair" class="quiz-slide" loading="lazy" />
       </div>
       <div class="quiz-text">
         <h2>Recognise the problems<br />and resolve them</h2>
@@ -354,7 +411,7 @@
     <footer class="site-footer">
       <div class="container footer-grid">
         <div class="footer-brand">
-          <div class="footer-logos"><svg viewBox="0 0 210 74" class="aura-logo-svg" aria-label="Aura Botanicals Logo"><g fill="none" stroke="#c99846" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M34,42 C34,30 34,24 34,18"/><path d="M34,22 C26,18 24,10 30,8 C32,12 34,12 34,8 C34,12 36,12 38,8 C44,10 42,18 34,22 Z"/><path d="M34,34 C24,34 18,28 18,22 C24,22 31,26 34,34 Z"/><path d="M34,34 C44,34 50,28 50,22 C44,22 37,26 34,34 Z"/></g><text x="64" y="38" fill="#f7f1e6" font-family="'Playfair Display', serif" font-weight="600" font-size="27" letter-spacing="3">AURA</text><text x="66" y="54" fill="#c99846" font-family="'Jost', sans-serif" font-weight="500" font-size="10.5" letter-spacing="4.2">BOTANICALS</text></svg></div>
+          <div class="footer-logos"><svg viewBox="0 0 210 74" class="aura-logo-svg" aria-label="Aura Botanicals Logo"><g fill="none" stroke="#c99846" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M34,42 C34,30 34,24 34,18"/><path d="M34,22 C26,18 24,10 30,8 C32,12 34,12 34,8 C34,12 36,12 38,8 C44,10 42,18 34,22 Z"/><path d="M34,34 C24,34 18,28 18,22 C24,22 31,26 34,34 Z"/><path d="M34,34 C44,34 50,28 50,22 C44,22 37,26 34,34 Z"/></g><text x="64" y="38" fill="#f7f1e6" font-family="'Playfair Display', serif" font-weight="600" font-size="27" letter-spacing="3">AURA</text><text x="66" y="54" fill="#c99846" font-family="Outfit, Assistant, sans-serif" font-weight="500" font-size="10.5" letter-spacing="4.2">BOTANICALS</text></svg></div>
           <p class="footer-bio">
             Dabur is one of the best Ayurvedic &amp; Natural Health Care Company in India. Dabur India is also one of world leader in Ayurveda with a portfolio of over 250 products.
           </p>
@@ -364,7 +421,7 @@
           <h4>About</h4>
           <ul>
             <li><a href="our-story.html">Our Story</a></li>
-            <li><a href="what-is-ayurveda.html">What is Ayurveda?</a></li>
+            <li><a href="what-is-ayurveda.html">Ayurveda</a></li>
             <li><a href="ingredients.html">Ingredients</a></li>
             <li><a href="#heritage">CSR Activities</a></li>
             <li><a href="blogs.html">Blogs</a></li>
