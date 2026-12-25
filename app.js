@@ -865,3 +865,32 @@ updateWishlistUI();
   curT = targetT;
   tick();
 })();
+
+/* Mobile & Tablet Navigation Drawer */
+(function initMobileNav() {
+  const headerTop = document.querySelector('.header-top');
+  const mainNav = document.querySelector('.main-nav');
+  if (!headerTop || !mainNav || headerTop.querySelector('.mobile-menu-btn')) return;
+
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'mobile-menu-btn';
+  btn.setAttribute('aria-label', 'Toggle navigation menu');
+  btn.setAttribute('aria-expanded', 'false');
+  btn.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>';
+  headerTop.appendChild(btn);
+
+  btn.addEventListener('click', () => {
+    const isOpen = mainNav.classList.toggle('mobile-open');
+    btn.setAttribute('aria-expanded', String(isOpen));
+  });
+
+  mainNav.querySelectorAll('.has-dropdown > a').forEach((link) => {
+    link.addEventListener('click', (e) => {
+      if (window.innerWidth <= 960) {
+        e.preventDefault();
+        link.parentElement.classList.toggle('dropdown-open');
+      }
+    });
+  });
+})();
